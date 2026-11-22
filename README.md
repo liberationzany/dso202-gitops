@@ -24,6 +24,9 @@ working dev environment).
 
 Evidence for every task: [`docs/evidence.md`](docs/evidence.md).
 
+![all six Applications Synced and Healthy in the Argo CD UI, signed in as admin (Task 2/5)](docs/screenshots/task2-argocd-ui-signed-in.png)
+*Evidence: all six Applications Synced and Healthy in the Argo CD UI, signed in as admin (Task 2/5).*
+
 ## Pinned versions
 
 | Component | Version |
@@ -168,6 +171,9 @@ the `platform` project pointing at an arbitrary path — and so obtain
 cluster-wide rights: administrator capability for anyone who can merge to the
 chart.
 
+![the root Application's resource tree - the `dso202` AppProject and every child Application were created by root, not by hand (Task 3)](docs/screenshots/task3-root-resource-tree.png)
+*Evidence: the root Application's resource tree - the `dso202` AppProject and every child Application were created by root, not by hand (Task 3).*
+
 ### Q2 — What does strict scope prevent, and what happens if the sealing key is lost?
 
 Strict scope makes the SealedSecret's name and namespace part of what is
@@ -184,6 +190,9 @@ every namespace, commit, and take a new backup — and, if the values cannot be
 recovered, rotate the database passwords. In Task 9 I saw the opposite case:
 because I restored the backup first, the platform Applications were Healthy
 within seconds.
+
+![`platform-dev` delivering the namespace, quota, limits and RBAC; the SealedSecret `tasktracker-credentials` is decrypted by the controller into a Secret of the same name (Task 4)](docs/screenshots/task4-platform-dev-sealedsecret-tree.png)
+*Evidence: `platform-dev` delivering the namespace, quota, limits and RBAC; the SealedSecret `tasktracker-credentials` is decrypted by the controller into a Secret of the same name (Task 4).*
 
 ### Q3 — Synced vs Healthy
 
@@ -205,6 +214,9 @@ before my first staging sync the root reported **Healthy** while its child
 `tasktracker-staging` was *Missing* — in v3.5.6 a child's *Missing* did not
 lower the root's aggregate, whereas *Progressing* and *Degraded* did.
 
+![in the UI every resource carries two separate badges - sync status (check mark) and health (heart) - because the two are independent; here all are Synced and Healthy after the waves db, backend, frontend and the PostSync smoke test (Task 5)](docs/screenshots/task5-tasktracker-dev-resource-tree.png)
+*Evidence: in the UI every resource carries two separate badges - sync status (check mark) and health (heart) - because the two are independent; here all are Synced and Healthy after the waves db, backend, frontend and the PostSync smoke test (Task 5).*
+
 ### Q4 — Argo CD RBAC vs Kubernetes RBAC; what SSO would change
 
 **Argo CD RBAC** (`argocd-rbac-cm`, `policy.csv`) controls what a user of the
@@ -221,6 +233,9 @@ the identity provider: `accounts.reviewer` would be dropped and the policy
 would bind groups, e.g. `g, dso202-reviewers, role:dso202-reader` with
 `p, role:dso202-reader, applications, get, dso202/*, allow` (and the `logs`
 line), so access follows group membership instead of local passwords.
+
+![the read-only `reviewer` account viewing backend Pod logs after the one-line `logs` policy commit; it still cannot sync (`can-i sync` answers `no`, docs/evidence.md) (Task 6)](docs/screenshots/task6-reviewer-logs.png)
+*Evidence: the read-only `reviewer` account viewing backend Pod logs after the one-line `logs` policy commit; it still cannot sync (`can-i sync` answers `no`, docs/evidence.md) (Task 6).*
 
 ### Q5 — Why was `argocd app rollback` refused, what is the GitOps equivalent, and why revert rather than delete history?
 
@@ -239,6 +254,12 @@ myself: the failed release's sync operation kept **retrying for ~7.5 minutes**
 `argocd app terminate-op` would have shortened that; and staging never ran the
 faulty backend (`argocd app history tasktracker-staging`: v1.0.0, v1.1.0,
 v1.2.0).
+
+![the seven merged pull requests: release, promotion, the bad backend release (#3), its revert (#4), the fix forward (#5), promotion (#6) and Task 10 (#7)](docs/screenshots/task7-pull-requests.png)
+*Evidence: the seven merged pull requests: release, promotion, the bad backend release (#3), its revert (#4), the fix forward (#5), promotion (#6) and Task 10 (#7).*
+
+![`main` keeps the full history - the bad commit `98ea4e5` and its revert `49ff13f` both remain; nothing was deleted or force-pushed (Task 7)](docs/screenshots/task7-commit-history.png)
+*Evidence: `main` keeps the full history - the bad commit `98ea4e5` and its revert `49ff13f` both remain; nothing was deleted or force-pushed (Task 7).*
 
 ### Q6 — (a) One repository: two advantages, two disadvantages
 
@@ -292,4 +313,7 @@ deliberate edit to source 1. The same split lets the values live in a
 separate configuration repository with its own access rules, which is the
 separation the Argo CD best-practice guide recommends (Q6a), without copying
 the chart into it.
+
+![`tasktracker-dev` reported by Argo CD as a multi-source app, Synced and Healthy (Task 10)](docs/screenshots/task10-dev-two-sources.png)
+*Evidence: `tasktracker-dev` reported by Argo CD as a multi-source app, Synced and Healthy (Task 10).*
 

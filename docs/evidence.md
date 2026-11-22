@@ -560,6 +560,8 @@ $ git status --short --ignored
 plaintext inputs deleted
 ```
 
+![platform-dev: SealedSecret decrypted into the Secret, plus namespace, quota, limits and RBAC](screenshots/task4-platform-dev-sealedsecret-tree.png)
+
 ## Task 5 - Deliver the Workloads to dev and staging
 
 ```text
@@ -1488,6 +1490,10 @@ ID      DATE                           REVISION
 22:09:33  tasktracker-backend-58fdc4b599-9s2sp    0/1     CrashLoopBackOff    5 (1s ago)    2m50s
 ```
 
+![Merged pull requests #1-#7](screenshots/task7-pull-requests.png)
+
+![Commit history on main: the bad commit and its revert both remain](screenshots/task7-commit-history.png)
+
 ## Task 8 - Drift, Pruning and Project Guardrails
 
 ```text
@@ -1987,3 +1993,5 @@ deliberate edit to source 1. The same split lets the values live in a
 separate configuration repository with its own access rules, which is the
 separation the Argo CD best-practice guide recommends (Q6a), without copying
 the chart into it.
+
+![tasktracker-dev reported as a multi-source app, Synced and Healthy](screenshots/task10-dev-two-sources.png)
